@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EvoTrends — AI for small businesses (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="description" content="EvoTrends — practical AI for small businesses in Spain, Catalonia and beyond. Temporary demo page.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<style>
+  :root{
+    --bg: #001428;
+    --bg2: #001e3c;
+    --bg3: #0a2a4d;
+    --card: #072444;
+    --orange: #FF6633;
+    --orange-dim: rgba(255,102,51,0.12);
+    --navy-light: #4A78C4;
+    --border: rgba(255,255,255,0.10);
+    --border-h: rgba(255,102,51,0.40);
+    --text: #F3F6FC;
+    --text2: #AFC1DE;
+    --text3: #7991B8;
+    --r: 14px;
+    --wrap: 1180px;
+    --t: 0.22s ease;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background: radial-gradient(ellipse 1200px 700px at 50% 0%, var(--bg2) 0%, var(--bg) 60%);
+    background-color:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .container{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+  .i18n{display:none}
+  .i18n.active{display:revert}
+  h1,h2,h3{line-height:1.18;font-weight:800;letter-spacing:-0.5px}
+
+  /* ---- topbar ---- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(5,14,28,0.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:9px}
+  .logo-svg{height:26px;width:auto}
+  .logo-word{font-size:17px;font-weight:800;letter-spacing:0.2px}
+  .logo-word b{color:var(--orange);font-weight:800}
+  .tag-demo{
+    font-size:10.5px;font-weight:700;letter-spacing:0.5px;
+    color:var(--text3);border:1px solid var(--border);
+    border-radius:100px;padding:3px 10px;margin-left:8px;white-space:nowrap;
+  }
+  .lang-switch{display:flex;gap:6px}
+  .lang-btn{
+    background:transparent;border:1px solid var(--border);color:var(--text2);
+    padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;
+    transition:var(--t);
+  }
+  .lang-btn.on, .lang-btn:hover{border-color:var(--border-h);color:var(--text);background:var(--orange-dim)}
+
+  /* ---- hero ---- */
+  .hero{padding:52px 0 64px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+  @media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:38px}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--orange);margin-bottom:16px;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--orange)}
+  .hero h1{font-size:clamp(28px,4vw,42px);margin-bottom:16px}
+  .hero-sub{font-size:16.5px;color:var(--text2);max-width:520px;margin-bottom:26px}
+
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--orange);color:#0a0a0a;font-weight:700;font-size:15.5px;
+    padding:15px 26px;border-radius:10px;border:none;cursor:pointer;
+    box-shadow:0 8px 22px rgba(255,102,51,0.28);transition:var(--t);
+  }
+  .btn-primary:hover{background:#ff7a4d;box-shadow:0 10px 28px rgba(255,102,51,0.4)}
+  .btn-caption{font-size:12.5px;color:var(--text3);margin-top:10px}
+  .unavailable-note{
+    margin-top:22px;font-size:13px;line-height:1.55;color:var(--text3);
+    border-left:2px solid var(--border);padding-left:12px;max-width:480px;
+  }
+
+  /* ---- example cards ---- */
+  .examples-head{font-size:13px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--text2);margin-bottom:14px}
+  .examples-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:960px){.examples-grid{grid-template-columns:1fr}}
+  .ex-card{
+    background:linear-gradient(155deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0) 50%), var(--card);
+    border:1px solid var(--border);border-radius:var(--r);padding:18px;
+  }
+  .ex-icon{
+    width:34px;height:34px;border-radius:9px;background:var(--orange-dim);
+    display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+  }
+  .ex-icon svg{width:18px;height:18px;stroke:var(--orange)}
+  .ex-title{font-size:14.5px;font-weight:700;margin-bottom:6px}
+  .ex-text{font-size:13.5px;color:var(--text2);line-height:1.55}
+  .examples-disclaimer{font-size:12px;color:var(--text3);margin-top:14px;line-height:1.5}
+
+  /* mobile carousel */
+  @media (max-width:640px){
+    .examples-grid{
+      display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
+      -webkit-overflow-scrolling:touch;padding-bottom:4px;
+    }
+    .examples-grid::-webkit-scrollbar{display:none}
+    .ex-card{min-width:84%;scroll-snap-align:start;flex-shrink:0}
+    .carousel-nav{display:flex;gap:8px;margin-top:10px;justify-content:center}
+    .carousel-dot{width:7px;height:7px;border-radius:50%;background:var(--border);border:none;padding:0;cursor:pointer}
+    .carousel-dot.on{background:var(--orange)}
+  }
+  @media (min-width:641px){.carousel-nav{display:none}}
+
+  /* ---- sections ---- */
+  .section{padding:58px 0}
+  .section-alt{background:linear-gradient(180deg, var(--bg2) 0%, var(--bg3) 160%)}
+  .section-title{font-size:clamp(22px,3vw,30px);margin-bottom:10px}
+  .section-sub{color:var(--text2);max-width:620px;margin-bottom:34px;font-size:15.5px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:800px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+  .step-num{
+    width:32px;height:32px;border-radius:50%;background:var(--orange-dim);color:var(--orange);
+    font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  }
+  .step-text{font-size:14.5px;color:var(--text2);line-height:1.55}
+
+  .diag-card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+    padding:28px;max-width:720px;
+  }
+  .diag-label{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:0.4px;margin-bottom:8px;text-transform:uppercase}
+  .diag-title{font-size:19px;font-weight:700;margin-bottom:18px}
+  .diag-row{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--border)}
+  .diag-row:first-of-type{border-top:none}
+  .diag-tag{
+    flex-shrink:0;width:132px;font-size:11.5px;font-weight:700;letter-spacing:0.3px;
+    text-transform:uppercase;padding-top:2px;
+  }
+  .diag-tag.now{color:#6fd68a}
+  .diag-tag.pilot{color:#ffce6e}
+  .diag-tag.later{color:var(--text3)}
+  .diag-text{font-size:14px;color:var(--text2);line-height:1.6}
+
+  .human-note{max-width:680px;font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+  .human-note a{color:var(--orange);font-weight:600}
+  .disclaimer-box{
+    max-width:680px;font-size:13px;color:var(--text3);line-height:1.6;
+    border-top:1px solid var(--border);padding-top:16px;margin-top:8px;
+  }
+
+  footer{padding:36px 0;border-top:1px solid var(--border)}
+  .footer-row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--text3)}
+  .footer-links a{color:var(--text3);margin-right:16px}
+  .footer-links a:hover{color:var(--text2)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <a href="index.html" class="logo">
+      <svg class="logo-svg" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="40" cy="36" r="27" stroke="#4A78C4" stroke-width="5.5"/><line x1="8" y1="4" x2="66" y2="70" stroke="#FF6633" stroke-width="5.5" stroke-linecap="round"/><line x1="66" y1="70" x2="13" y2="70" stroke="#FF6633" stroke-width="5.5" stroke-linecap="round"/></svg>
+      <span class="logo-word">Evo<b>Trends</b></span>
+    </a>
+    <div style="display:flex;align-items:center">
+      <span class="tag-demo">
+        <span class="i18n active" data-l="en">demo page</span><span class="i18n" data-l="es">página de demostración</span><span class="i18n" data-l="ca">pàgina de demostració</span>
+      </span>
+      <span style="width:14px"></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-setlang="en">EN</button>
+        <button class="lang-btn" data-setlang="es">ES</button>
+        <button class="lang-btn" data-setlang="ca">CA</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+
+    <!-- LEFT: invitation -->
+    <div>
+      <div class="eyebrow">
+        <span class="i18n active" data-l="en">AI for small business</span>
+        <span class="i18n" data-l="es">IA para pequeños negocios</span>
+        <span class="i18n" data-l="ca">IA per a petits negocis</span>
+      </div>
+      <h1>
+        <span class="i18n active" data-l="en">Discover what AI can simplify in your business</span>
+        <span class="i18n" data-l="es">Descubre qué puede simplificar la IA en tu negocio</span>
+        <span class="i18n" data-l="ca">Descobreix què pot simplificar la IA al teu negoci</span>
+      </h1>
+      <p class="hero-sub">
+        <span class="i18n active" data-l="en">Tell us how you work in a 15–30 minute conversation. Get a brief diagnosis and a step-by-step plan to decide what to improve first.</span>
+        <span class="i18n" data-l="es">Cuéntanos cómo trabajas en una conversación de 15–30 minutos. Recibe un diagnóstico breve y un plan paso a paso para decidir qué mejorar primero.</span>
+        <span class="i18n" data-l="ca">Explica'ns com treballes en una conversa de 15–30 minuts. Rep un diagnòstic breu i un pla pas a pas per decidir què millorar primer.</span>
+      </p>
+
+      <a class="btn-primary" id="ctaBtn" href="contact.html?src=v2demo">
+        <span class="i18n active" data-l="en">Request a demo</span>
+        <span class="i18n" data-l="es">Solicitar una demo</span>
+        <span class="i18n" data-l="ca">Sol·licita una demo</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <div class="btn-caption">
+        <span class="i18n active" data-l="en">Opens our contact form — a person replies within 24 hours.</span>
+        <span class="i18n" data-l="es">Abre nuestro formulario de contacto — una persona responde en menos de 24 horas.</span>
+        <span class="i18n" data-l="ca">Obre el nostre formulari de contacte — una persona respon en menys de 24 hores.</span>
+      </div>
+
+      <div class="unavailable-note">
+        <span class="i18n active" data-l="en">The AI voice conversation and phone line shown in demos are still being set up. In the meantime, request a demo above and we'll get in touch with you directly.</span>
+        <span class="i18n" data-l="es">La conversación por voz con IA y la línea telefónica todavía están en preparación. Mientras tanto, solicita una demo arriba y te contactamos nosotros directamente.</span>
+        <span class="i18n" data-l="ca">La conversa de veu amb IA i la línia telefònica encara s'estan preparant. Mentrestant, sol·licita una demo a dalt i et contactem nosaltres directament.</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: examples -->
+    <div>
+      <div class="examples-head">
+        <span class="i18n active" data-l="en">Examples of what you can implement</span>
+        <span class="i18n" data-l="es">Ejemplos de lo que puedes implantar</span>
+        <span class="i18n" data-l="ca">Exemples del que pots implantar</span>
+      </div>
+
+      <div class="examples-grid" id="examplesGrid">
+
+        <div class="ex-card">
+          <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="ex-title">
+            <span class="i18n active" data-l="en">Multilingual phone receptionist</span>
+            <span class="i18n" data-l="es">Secretaría telefónica multilingüe</span>
+            <span class="i18n" data-l="ca">Secretaria telefònica multilingüe</span>
+          </div>
+          <div class="ex-text">
+            <span class="i18n active" data-l="en">Answers common incoming questions in Spanish, Catalan, English and other languages, takes requests, and hands off complex calls to a person.</span>
+            <span class="i18n" data-l="es">Responde preguntas habituales en español, catalán e inglés, y otros idiomas, recoge solicitudes y pasa las llamadas complejas a una persona.</span>
+            <span class="i18n" data-l="ca">Respon preguntes habituals en català, castellà i anglès, i altres idiomes, recull sol·licituds i passa les trucades complexes a una persona.</span>
+          </div>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div class="ex-title">
+            <span class="i18n active" data-l="en">Scheduling &amp; bookings</span>
+            <span class="i18n" data-l="es">Agenda y reservas</span>
+            <span class="i18n" data-l="ca">Agenda i reserves</span>
+          </div>
+          <div class="ex-text">
+            <span class="i18n active" data-l="en">Clarifies the request and offers an available time slot, or routes it to a team member.</span>
+            <span class="i18n" data-l="es">Aclara la solicitud y propone un horario disponible, o la deriva a un empleado.</span>
+            <span class="i18n" data-l="ca">Aclareix la sol·licitud i proposa un horari disponible, o la deriva a un empleat.</span>
+          </div>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="ex-title">
+            <span class="i18n active" data-l="en">Commercial inquiry handling</span>
+            <span class="i18n" data-l="es">Gestión de consultas comerciales</span>
+            <span class="i18n" data-l="ca">Gestió de consultes comercials</span>
+          </div>
+          <div class="ex-text">
+            <span class="i18n active" data-l="en">Finds out what the client needs and hands the manager a structured request with the next step.</span>
+            <span class="i18n" data-l="es">Averigua qué necesita el cliente y pasa al responsable una solicitud estructurada con el siguiente paso.</span>
+            <span class="i18n" data-l="ca">Esbrina què necessita el client i passa al responsable una sol·licitud estructurada amb el següent pas.</span>
+          </div>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div class="ex-title">
+            <span class="i18n active" data-l="en">Quotes &amp; follow-up</span>
+            <span class="i18n" data-l="es">Presupuestos y seguimiento</span>
+            <span class="i18n" data-l="ca">Pressupostos i seguiment</span>
+          </div>
+          <div class="ex-text">
+            <span class="i18n active" data-l="en">Gathers the inputs for a draft proposal and helps make sure someone follows up with the client. Pricing is always approved by a person.</span>
+            <span class="i18n" data-l="es">Recoge los datos para un borrador de propuesta y ayuda a no olvidar volver a contactar al cliente. Los precios los aprueba una persona.</span>
+            <span class="i18n" data-l="ca">Recull les dades per a un esborrany de proposta i ajuda a no oblidar tornar a contactar amb el client. Els preus els aprova una persona.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="carousel-nav" id="carouselNav">
+        <button class="carousel-dot on" data-slide="0" aria-label="1"></button>
+        <button class="carousel-dot" data-slide="1" aria-label="2"></button>
+        <button class="carousel-dot" data-slide="2" aria-label="3"></button>
+        <button class="carousel-dot" data-slide="3" aria-label="4"></button>
+      </div>
+
+      <div class="examples-disclaimer">
+        <span class="i18n active" data-l="en">These are examples of what can be implemented, not cases already deployed at EvoTrends. EvoTrends is not affiliated with, sponsored by, or partnered with ElevenLabs.</span>
+        <span class="i18n" data-l="es">Estos son ejemplos de lo que se puede implementar, no casos ya desplegados en EvoTrends. EvoTrends no está afiliada, patrocinada ni asociada con ElevenLabs.</span>
+        <span class="i18n" data-l="ca">Aquests són exemples del que es pot implementar, no casos ja desplegats a EvoTrends. EvoTrends no està afiliada, patrocinada ni associada amb ElevenLabs.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 3 STEPS ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-title">
+      <span class="i18n active" data-l="en">How it works</span>
+      <span class="i18n" data-l="es">Cómo funciona</span>
+      <span class="i18n" data-l="ca">Com funciona</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <span class="i18n active" data-l="en">Tell us how your business works or what problem you're running into.</span>
+          <span class="i18n" data-l="es">Cuéntanos cómo trabaja tu negocio o qué problema tienes.</span>
+          <span class="i18n" data-l="ca">Explica'ns com funciona el teu negoci o quin problema tens.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <span class="i18n active" data-l="en">We look together at where time and money are being lost.</span>
+          <span class="i18n" data-l="es">Analizamos juntos dónde se pierde tiempo y dinero.</span>
+          <span class="i18n" data-l="ca">Analitzem junts on es perd temps i diners.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <span class="i18n active" data-l="en">You get a diagnosis and a step-by-step action plan.</span>
+          <span class="i18n" data-l="es">Recibes un diagnóstico y un plan de acción paso a paso.</span>
+          <span class="i18n" data-l="ca">Reps un diagnòstic i un pla d'acció pas a pas.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAMPLE DIAGNOSIS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <span class="i18n active" data-l="en">What a diagnosis looks like</span>
+      <span class="i18n" data-l="es">Así es un diagnóstico</span>
+      <span class="i18n" data-l="ca">Així és un diagnòstic</span>
+    </div>
+    <p class="section-sub">
+      <span class="i18n active" data-l="en">A worked example so you know what to expect — this is illustrative, not a real client case.</span>
+      <span class="i18n" data-l="es">Un ejemplo trabajado para que sepas qué esperar — es ilustrativo, no un caso real de un cliente.</span>
+      <span class="i18n" data-l="ca">Un exemple treballat perquè sàpigues què esperar — és il·lustratiu, no un cas real d'un client.</span>
+    </p>
+
+    <div class="diag-card">
+      <div class="diag-label">
+        <span class="i18n active" data-l="en">Illustrative example · small hotel (20 rooms)</span>
+        <span class="i18n" data-l="es">Ejemplo ilustrativo · hotel pequeño (20 habitaciones)</span>
+        <span class="i18n" data-l="ca">Exemple il·lustratiu · hotel petit (20 habitacions)</span>
+      </div>
+      <div class="diag-title">
+        <span class="i18n active" data-l="en">Fictional case, built to show the kind of plan you'd receive</span>
+        <span class="i18n" data-l="es">Caso ficticio, creado para mostrar el tipo de plan que recibirías</span>
+        <span class="i18n" data-l="ca">Cas fictici, creat per mostrar el tipus de pla que rebries</span>
+      </div>
+
+      <div class="diag-row">
+        <div class="diag-tag now">
+          <span class="i18n active" data-l="en">Change today</span>
+          <span class="i18n" data-l="es">Cambiar ya</span>
+          <span class="i18n" data-l="ca">Canviar ja</span>
+        </div>
+        <div class="diag-text">
+          <span class="i18n active" data-l="en">Turn on a phone assistant that answers after-hours and off-season calls, capturing the guest's name, dates and party size whenever reception can't pick up.</span>
+          <span class="i18n" data-l="es">Activar un asistente telefónico que responda fuera de horario y de temporada, recogiendo el nombre, las fechas y el número de personas cuando recepción no puede atender.</span>
+          <span class="i18n" data-l="ca">Activar un assistent telefònic que respongui fora d'horari i de temporada, recollint el nom, les dates i el nombre de persones quan recepció no pot atendre.</span>
+        </div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-tag pilot">
+          <span class="i18n active" data-l="en">Test as a pilot</span>
+          <span class="i18n" data-l="es">Probar en piloto</span>
+          <span class="i18n" data-l="ca">Provar en pilot</span>
+        </div>
+        <div class="diag-text">
+          <span class="i18n active" data-l="en">Route off-hours booking calls to a voice assistant for 4–6 weeks and measure how many bookings get confirmed without a person stepping in.</span>
+          <span class="i18n" data-l="es">Derivar las llamadas de reserva fuera de horario a un asistente de voz durante 4–6 semanas y medir cuántas reservas se confirman sin intervención humana.</span>
+          <span class="i18n" data-l="ca">Derivar les trucades de reserva fora d'horari a un assistent de veu durant 4–6 setmanes i mesurar quantes reserves es confirmen sense intervenció humana.</span>
+        </div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-tag later">
+          <span class="i18n active" data-l="en">Don't automate yet</span>
+          <span class="i18n" data-l="es">No automatizar todavía</span>
+          <span class="i18n" data-l="ca">No automatitzar encara</span>
+        </div>
+        <div class="diag-text">
+          <span class="i18n active" data-l="en">Guest complaints and last-minute rate changes — for now, these always go through a person.</span>
+          <span class="i18n" data-l="es">Las reclamaciones de huéspedes y los cambios de tarifa de última hora: de momento siempre pasan por una persona.</span>
+          <span class="i18n" data-l="ca">Les reclamacions dels hostes i els canvis de tarifa d'última hora: de moment sempre passen per una persona.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW WE TALK / DISCLAIMERS ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <p class="human-note">
+      <span class="i18n active" data-l="en">When you reach out through this page, the first reply may come from an AI assistant rather than a person. If you'd rather talk directly to the team, use our <a href="contact.html?src=v2alt">contact form</a> and we'll reply within 24 hours.</span>
+      <span class="i18n" data-l="es">Cuando te pones en contacto a través de esta página, quien responde primero puede ser un asistente de IA, no una persona. Si prefieres hablar directamente con el equipo, usa nuestro <a href="contact.html?src=v2alt">formulario de contacto</a> y te responderemos en menos de 24 horas.</span>
+      <span class="i18n" data-l="ca">Quan et poses en contacte a través d'aquesta pàgina, qui respon primer pot ser un assistent d'IA, no una persona. Si prefereixes parlar directament amb l'equip, fes servir el nostre <a href="contact.html?src=v2alt">formulari de contacte</a> i et respondrem en menys de 24 hores.</span>
+    </p>
+    <div class="disclaimer-box">
+      <span class="i18n active" data-l="en">Your diagnosis is put together by a person on the team after talking with you, not generated automatically. We don't promise guaranteed savings or results before we know your case.</span>
+      <span class="i18n" data-l="es">El diagnóstico lo prepara una persona del equipo después de hablar contigo, no se genera de forma automática. No prometemos ahorros ni resultados garantizados antes de conocer tu caso.</span>
+      <span class="i18n" data-l="ca">El diagnòstic el prepara una persona de l'equip després de parlar amb tu, no es genera de manera automàtica. No prometem estalvis ni resultats garantits abans de conèixer el teu cas.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-row">
+    <div>
+      <span class="i18n active" data-l="en">© 2026 EvoTrends · Temporary page, under development · Not listed in site navigation or search</span>
+      <span class="i18n" data-l="es">© 2026 EvoTrends · Página temporal, en desarrollo · No aparece en el menú ni en buscadores</span>
+      <span class="i18n" data-l="ca">© 2026 EvoTrends · Pàgina temporal, en desenvolupament · No apareix al menú ni als cercadors</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">
+        <span class="i18n active" data-l="en">Main site</span>
+        <span class="i18n" data-l="es">Sitio principal</span>
+        <span class="i18n" data-l="ca">Lloc principal</span>
+      </a>
+      <a href="contact.html?src=v2footer">
+        <span class="i18n active" data-l="en">Contact</span>
+        <span class="i18n" data-l="es">Contacto</span>
+        <span class="i18n" data-l="ca">Contacte</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var SUPPORTED = ['en','es','ca'];
+
+  function detectLang(){
+    try {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      for (var i=0;i<langs.length;i++){
+        var l = (langs[i]||'').toLowerCase();
+        if (l.indexOf('ca') === 0) return 'ca';
+        if (l.indexOf('es') === 0) return 'es';
+        if (l.indexOf('en') === 0) return 'en';
+      }
+    } catch(e){}
+    return 'en';
+  }
+
+  function applyLang(lang){
+    if (SUPPORTED.indexOf(lang) === -1) lang = 'en';
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang);
+    document.querySelectorAll('.i18n').forEach(function(el){
+      el.classList.toggle('active', el.getAttribute('data-l') === lang);
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(btn){
+      btn.classList.toggle('on', btn.getAttribute('data-setlang') === lang);
+    });
+    try { localStorage.setItem('evo_v2_lang', lang); } catch(e){}
+  }
+
+  var initial;
+  try { initial = localStorage.getItem('evo_v2_lang'); } catch(e){ initial = null; }
+  if (!initial || SUPPORTED.indexOf(initial) === -1) initial = detectLang();
+  applyLang(initial);
+
+  document.querySelectorAll('[data-setlang]').forEach(function(btn){
+    btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-setlang')); });
+  });
+
+  /* ---- mobile carousel dots ---- */
+  var grid = document.getElementById('examplesGrid');
+  var dots = document.querySelectorAll('.carousel-dot');
+  if (grid && dots.length){
+    dots.forEach(function(dot){
+      dot.addEventListener('click', function(){
+        var idx = parseInt(dot.getAttribute('data-slide'),10);
+        var card = grid.children[idx];
+        if (card) grid.scrollTo({left: card.offsetLeft - 0, behavior:'smooth'});
+      });
+    });
+    var ticking = false;
+    grid.addEventListener('scroll', function(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var closest = 0, closestDist = Infinity;
+        Array.prototype.forEach.call(grid.children, function(card, idx){
+          var dist = Math.abs(card.offsetLeft - grid.scrollLeft);
+          if (dist < closestDist){ closestDist = dist; closest = idx; }
+        });
+        dots.forEach(function(d,i){ d.classList.toggle('on', i === closest); });
+        ticking = false;
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
