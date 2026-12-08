@@ -180,6 +180,64 @@
   .footer-row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--text3)}
   .footer-links a{color:var(--text3);margin-right:16px}
   .footer-links a:hover{color:var(--text2)}
+
+  /* ---- AI Cases Carousel ---- */
+  .cases-section{padding:72px 0}
+  .cases-title{font-size:clamp(22px,3vw,32px);margin-bottom:10px}
+  .cases-sub{color:var(--text2);font-size:15.5px;margin-bottom:36px;max-width:640px}
+  .cases-carousel-wrap{position:relative}
+  .cases-carousel{
+    display:flex;gap:20px;overflow-x:auto;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    padding-bottom:10px;scrollbar-width:none;
+  }
+  .cases-carousel::-webkit-scrollbar{display:none}
+  .case-card{
+    flex-shrink:0;width:300px;scroll-snap-align:start;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--r);overflow:hidden;
+    transition:border-color var(--t),transform var(--t);
+  }
+  .case-card:hover{border-color:var(--border-h);transform:translateY(-3px)}
+  .case-visual{
+    height:150px;display:flex;align-items:center;justify-content:center;
+    font-size:38px;position:relative;overflow:hidden;
+  }
+  .case-visual::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to bottom,transparent 50%,var(--card));
+  }
+  .case-body{padding:18px 20px 20px}
+  .case-industry{
+    font-size:11px;font-weight:700;letter-spacing:0.8px;
+    text-transform:uppercase;color:var(--orange);margin-bottom:7px;
+  }
+  .case-name{font-size:15.5px;font-weight:700;margin-bottom:8px;line-height:1.3}
+  .case-desc{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:14px}
+  .case-metric{
+    font-size:12.5px;font-weight:700;color:#6fd68a;
+    background:rgba(111,214,138,0.08);border:1px solid rgba(111,214,138,0.2);
+    border-radius:8px;padding:7px 12px;display:inline-block;
+  }
+  .cases-nav{
+    display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px;
+  }
+  .cases-arrow{
+    width:38px;height:38px;background:var(--card);border:1px solid var(--border);
+    border-radius:50%;cursor:pointer;color:var(--text2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;transition:var(--t);line-height:1;flex-shrink:0;
+  }
+  .cases-arrow:hover{border-color:var(--border-h);color:var(--text);background:var(--orange-dim)}
+  .cases-arrow:disabled{opacity:0.3;cursor:default;pointer-events:none}
+  .cases-dots{display:flex;gap:8px}
+  .cases-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--border);border:none;padding:0;cursor:pointer;
+    transition:background var(--t),transform var(--t);
+  }
+  .cases-dot.on{background:var(--orange);transform:scale(1.3)}
+  @media(max-width:640px){.case-card{width:84vw}}
 </style>
 </head>
 <body>
@@ -243,6 +301,12 @@
         <span class="i18n" data-l="es">La conversación por voz con IA y la línea telefónica todavía están en preparación. Mientras tanto, solicita una demo arriba y te contactamos nosotros directamente.</span>
         <span class="i18n" data-l="ca">La conversa de veu amb IA i la línia telefònica encara s'estan preparant. Mentrestant, sol·licita una demo a dalt i et contactem nosaltres directament.</span>
       </div>
+
+      <!-- ELEVEN LABS VOICE WIDGET PLACEHOLDER -->
+      <div class="voice-widget-placeholder" style="border:2px dashed #FF6633;padding:1.5rem;border-radius:12px;text-align:center;margin-top:1.5rem;">
+        <p style="color:#FF6633;margin:0;font-size:0.9rem;">🎙️ Voice AI Assistant — embed code coming soon</p>
+      </div>
+      <!-- END ELEVEN LABS PLACEHOLDER -->
     </div>
 
     <!-- RIGHT: examples -->
@@ -366,6 +430,239 @@
     </div>
   </div>
 </section>
+
+<!-- CAROUSEL: AI Cases -->
+<section class="cases-section section-alt">
+  <div class="container">
+    <h2 class="cases-title">
+      <span class="i18n active" data-l="en">Real AI implementations. Real results.</span>
+      <span class="i18n" data-l="es">Implementaciones reales. Resultados reales.</span>
+      <span class="i18n" data-l="ca">Implementacions reals. Resultats reals.</span>
+    </h2>
+    <p class="cases-sub">
+      <span class="i18n active" data-l="en">A selection of AI projects delivered across industries — each one built, tested and measured in production.</span>
+      <span class="i18n" data-l="es">Una selección de proyectos de IA entregados en distintos sectores — cada uno construido, probado y medido en producción.</span>
+      <span class="i18n" data-l="ca">Una selecció de projectes d'IA lliurats en diferents sectors — cadascun construït, provat i mesurat en producció.</span>
+    </p>
+
+    <div class="cases-carousel-wrap">
+      <div class="cases-carousel" id="casesCarousel">
+
+        <!-- Case 1: Workflow Automation -->
+        <div class="case-card">
+          <div class="case-visual" data-photo-keywords="film production workflow automation team"
+            style="background:linear-gradient(135deg,#1a1066 0%,#3730a3 50%,#1e3a8a 100%)">🎬</div>
+          <div class="case-body">
+            <div class="case-industry">
+              <span class="i18n active" data-l="en">Film production · 150 people</span>
+              <span class="i18n" data-l="es">Producción de cine · 150 personas</span>
+              <span class="i18n" data-l="ca">Producció de cinema · 150 persones</span>
+            </div>
+            <div class="case-name">
+              <span class="i18n active" data-l="en">Workflow automation</span>
+              <span class="i18n" data-l="es">Automatización de flujos de trabajo</span>
+              <span class="i18n" data-l="ca">Automatització de fluxos de treball</span>
+            </div>
+            <div class="case-desc">
+              <span class="i18n active" data-l="en">Calls and meetings automatically converted into structured tasks in ClickUp — no manual notes.</span>
+              <span class="i18n" data-l="es">Llamadas y reuniones convertidas automáticamente en tareas estructuradas en ClickUp, sin notas manuales.</span>
+              <span class="i18n" data-l="ca">Trucades i reunions convertides automàticament en tasques estructurades a ClickUp, sense notes manuals.</span>
+            </div>
+            <span class="case-metric">
+              <span class="i18n active" data-l="en">70% of meetings automated</span>
+              <span class="i18n" data-l="es">70% de reuniones automatizadas</span>
+              <span class="i18n" data-l="ca">70% de reunions automatitzades</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Case 2: AI Sales Quality Control -->
+        <div class="case-card">
+          <div class="case-visual" data-photo-keywords="fintech sales quality control AI chat analysis"
+            style="background:linear-gradient(135deg,#064e3b 0%,#065f46 50%,#047857 100%)">📊</div>
+          <div class="case-body">
+            <div class="case-industry">
+              <span class="i18n active" data-l="en">FinTech · Sales team</span>
+              <span class="i18n" data-l="es">FinTech · Equipo de ventas</span>
+              <span class="i18n" data-l="ca">FinTech · Equip de vendes</span>
+            </div>
+            <div class="case-name">
+              <span class="i18n active" data-l="en">AI sales quality control</span>
+              <span class="i18n" data-l="es">Control de calidad de ventas con IA</span>
+              <span class="i18n" data-l="ca">Control de qualitat de vendes amb IA</span>
+            </div>
+            <div class="case-desc">
+              <span class="i18n active" data-l="en">Sales chat analysis running on-premise — no external API calls, full data privacy for a regulated industry.</span>
+              <span class="i18n" data-l="es">Análisis de chats de ventas ejecutado en local, sin llamadas a APIs externas, privacidad total en sector regulado.</span>
+              <span class="i18n" data-l="ca">Anàlisi de xats de vendes executat en local, sense crides a APIs externes, privacitat total en sector regulat.</span>
+            </div>
+            <span class="case-metric">
+              <span class="i18n active" data-l="en">−70% LLM costs</span>
+              <span class="i18n" data-l="es">−70% costes de LLM</span>
+              <span class="i18n" data-l="ca">−70% costos de LLM</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Case 3: WhatsApp Farm Compliance -->
+        <div class="case-card">
+          <div class="case-visual" data-photo-keywords="agriculture farm Spain WhatsApp photo compliance"
+            style="background:linear-gradient(135deg,#14532d 0%,#15803d 50%,#4d7c0f 100%)">🌾</div>
+          <div class="case-body">
+            <div class="case-industry">
+              <span class="i18n active" data-l="en">Agri-tech · Spain</span>
+              <span class="i18n" data-l="es">Agri-tech · España</span>
+              <span class="i18n" data-l="ca">Agri-tech · Espanya</span>
+            </div>
+            <div class="case-name">
+              <span class="i18n active" data-l="en">WhatsApp farm compliance</span>
+              <span class="i18n" data-l="es">Cumplimiento agrícola por WhatsApp</span>
+              <span class="i18n" data-l="ca">Compliment agrícola per WhatsApp</span>
+            </div>
+            <div class="case-desc">
+              <span class="i18n active" data-l="en">Farmers send photos and voice notes → structured compliance reports generated automatically. Pilot in Tarragona.</span>
+              <span class="i18n" data-l="es">Los agricultores envían fotos y notas de voz → informes de cumplimiento estructurados generados automáticamente. Piloto en Tarragona.</span>
+              <span class="i18n" data-l="ca">Els agricultors envien fotos i notes de veu → informes de compliment estructurats generats automàticament. Pilot a Tarragona.</span>
+            </div>
+            <span class="case-metric">
+              <span class="i18n active" data-l="en">Pilot: Tarragona region</span>
+              <span class="i18n" data-l="es">Piloto: región de Tarragona</span>
+              <span class="i18n" data-l="ca">Pilot: regió de Tarragona</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Case 4: Phone Call Lead Recovery -->
+        <div class="case-card">
+          <div class="case-visual" data-photo-keywords="car dealer phone call lead recovery sales"
+            style="background:linear-gradient(135deg,#1e3a5f 0%,#1d4ed8 50%,#c2410c 100%)">📞</div>
+          <div class="case-body">
+            <div class="case-industry">
+              <span class="i18n active" data-l="en">Auto dealers</span>
+              <span class="i18n" data-l="es">Concesionarios de coches</span>
+              <span class="i18n" data-l="ca">Concessionaris de cotxes</span>
+            </div>
+            <div class="case-name">
+              <span class="i18n active" data-l="en">Phone call lead recovery</span>
+              <span class="i18n" data-l="es">Recuperación de leads por llamadas</span>
+              <span class="i18n" data-l="ca">Recuperació de leads per trucades</span>
+            </div>
+            <div class="case-desc">
+              <span class="i18n active" data-l="en">AI analysis of 782 recorded calls to find missed leads that sales staff had not followed up on.</span>
+              <span class="i18n" data-l="es">Análisis con IA de 782 llamadas grabadas para encontrar leads perdidos que el equipo de ventas no había seguido.</span>
+              <span class="i18n" data-l="ca">Anàlisi amb IA de 782 trucades gravades per trobar leads perduts que l'equip de vendes no havia seguit.</span>
+            </div>
+            <span class="case-metric">
+              <span class="i18n active" data-l="en">+42% recoverable leads found</span>
+              <span class="i18n" data-l="es">+42% leads recuperables encontrados</span>
+              <span class="i18n" data-l="ca">+42% leads recuperables trobats</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Case 5: AI Agent Marketplace Design -->
+        <div class="case-card">
+          <div class="case-visual" data-photo-keywords="SaaS marketplace design system UI components"
+            style="background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 50%,#db2777 100%)">🎨</div>
+          <div class="case-body">
+            <div class="case-industry">
+              <span class="i18n active" data-l="en">SaaS · SMB platform</span>
+              <span class="i18n" data-l="es">SaaS · Plataforma para pymes</span>
+              <span class="i18n" data-l="ca">SaaS · Plataforma per a pimes</span>
+            </div>
+            <div class="case-name">
+              <span class="i18n active" data-l="en">AI agent marketplace design</span>
+              <span class="i18n" data-l="es">Diseño de marketplace de agentes IA</span>
+              <span class="i18n" data-l="ca">Disseny de marketplace d'agents IA</span>
+            </div>
+            <div class="case-desc">
+              <span class="i18n active" data-l="en">Full product design: 18+ screens and an 80+ component design system delivered in 8 weeks.</span>
+              <span class="i18n" data-l="es">Diseño de producto completo: 18+ pantallas y un sistema de diseño de 80+ componentes entregado en 8 semanas.</span>
+              <span class="i18n" data-l="ca">Disseny de producte complet: 18+ pantalles i un sistema de disseny de 80+ components lliurat en 8 setmanes.</span>
+            </div>
+            <span class="case-metric">
+              <span class="i18n active" data-l="en">80+ components · 8 weeks</span>
+              <span class="i18n" data-l="es">80+ componentes · 8 semanas</span>
+              <span class="i18n" data-l="ca">80+ components · 8 setmanes</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Case 6: Trustworthy AI for Trading -->
+        <div class="case-card">
+          <div class="case-visual" data-photo-keywords="fintech trading AI trust research UX"
+            style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#b45309 100%)">📈</div>
+          <div class="case-body">
+            <div class="case-industry">
+              <span class="i18n active" data-l="en">FinTech · Trading (NDA)</span>
+              <span class="i18n" data-l="es">FinTech · Trading (NDA)</span>
+              <span class="i18n" data-l="ca">FinTech · Trading (NDA)</span>
+            </div>
+            <div class="case-name">
+              <span class="i18n active" data-l="en">Trustworthy AI for trading</span>
+              <span class="i18n" data-l="es">IA confiable para trading</span>
+              <span class="i18n" data-l="ca">IA de confiança per a trading</span>
+            </div>
+            <div class="case-desc">
+              <span class="i18n active" data-l="en">200+ user interviews, 12 optimization points identified — improving how traders trust and act on AI signals.</span>
+              <span class="i18n" data-l="es">200+ entrevistas de usuario, 12 puntos de optimización identificados para mejorar la confianza de los traders en señales de IA.</span>
+              <span class="i18n" data-l="ca">200+ entrevistes d'usuari, 12 punts d'optimització identificats per millorar com els traders confien en senyals d'IA.</span>
+            </div>
+            <span class="case-metric">
+              <span class="i18n active" data-l="en">+25% engagement</span>
+              <span class="i18n" data-l="es">+25% de engagement</span>
+              <span class="i18n" data-l="ca">+25% d'engagement</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Case 7: Booking & Enquiry AI Assistant -->
+        <div class="case-card">
+          <div class="case-visual" data-photo-keywords="beauty coworking booking telegram bot hospitality"
+            style="background:linear-gradient(135deg,#7f1d1d 0%,#be123c 50%,#0e7490 100%)">🤖</div>
+          <div class="case-body">
+            <div class="case-industry">
+              <span class="i18n active" data-l="en">HoReCa · Beauty coworking</span>
+              <span class="i18n" data-l="es">HoReCa · Coworking de belleza</span>
+              <span class="i18n" data-l="ca">HoReCa · Coworking de bellesa</span>
+            </div>
+            <div class="case-name">
+              <span class="i18n active" data-l="en">Booking &amp; enquiry AI assistant</span>
+              <span class="i18n" data-l="es">Asistente IA de reservas y consultas</span>
+              <span class="i18n" data-l="ca">Assistent IA de reserves i consultes</span>
+            </div>
+            <div class="case-desc">
+              <span class="i18n active" data-l="en">Telegram bot with knowledge base and live booking — handles enquiries, checks availability and confirms slots automatically.</span>
+              <span class="i18n" data-l="es">Bot de Telegram con base de conocimiento y reservas en directo — gestiona consultas, verifica disponibilidad y confirma citas automáticamente.</span>
+              <span class="i18n" data-l="ca">Bot de Telegram amb base de coneixement i reserves en directe — gestiona consultes, verifica disponibilitat i confirma cites automàticament.</span>
+            </div>
+            <span class="case-metric">
+              <span class="i18n active" data-l="en">24/7 bookings · zero manual work</span>
+              <span class="i18n" data-l="es">Reservas 24/7 · sin trabajo manual</span>
+              <span class="i18n" data-l="ca">Reserves 24/7 · sense treball manual</span>
+            </span>
+          </div>
+        </div>
+
+      </div><!-- /cases-carousel -->
+
+      <div class="cases-nav">
+        <button class="cases-arrow" id="casesPrev" aria-label="Previous">&#8592;</button>
+        <div class="cases-dots" id="casesDots">
+          <button class="cases-dot on" data-ci="0" aria-label="1"></button>
+          <button class="cases-dot" data-ci="1" aria-label="2"></button>
+          <button class="cases-dot" data-ci="2" aria-label="3"></button>
+          <button class="cases-dot" data-ci="3" aria-label="4"></button>
+          <button class="cases-dot" data-ci="4" aria-label="5"></button>
+          <button class="cases-dot" data-ci="5" aria-label="6"></button>
+          <button class="cases-dot" data-ci="6" aria-label="7"></button>
+        </div>
+        <button class="cases-arrow" id="casesNext" aria-label="Next">&#8594;</button>
+      </div>
+    </div><!-- /cases-carousel-wrap -->
+  </div>
+</section>
+<!-- END CAROUSEL: AI Cases -->
 
 <!-- ============ EXAMPLE DIAGNOSIS ============ -->
 <section class="section">
@@ -510,6 +807,65 @@
   document.querySelectorAll('[data-setlang]').forEach(function(btn){
     btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-setlang')); });
   });
+
+  /* ---- AI Cases carousel ---- */
+  (function(){
+    var carousel = document.getElementById('casesCarousel');
+    var dots = document.querySelectorAll('#casesDots .cases-dot');
+    var prevBtn = document.getElementById('casesPrev');
+    var nextBtn = document.getElementById('casesNext');
+    if (!carousel) return;
+
+    function getCards(){ return Array.prototype.slice.call(carousel.children); }
+
+    function scrollToCard(idx){
+      var cards = getCards();
+      if (!cards[idx]) return;
+      carousel.scrollTo({left: cards[idx].offsetLeft, behavior:'smooth'});
+    }
+
+    function updateDots(idx){
+      dots.forEach(function(d,i){ d.classList.toggle('on', i === idx); });
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === getCards().length - 1;
+    }
+
+    function currentIndex(){
+      var cards = getCards();
+      var closest = 0, closestDist = Infinity;
+      cards.forEach(function(card, i){
+        var dist = Math.abs(card.offsetLeft - carousel.scrollLeft);
+        if (dist < closestDist){ closestDist = dist; closest = i; }
+      });
+      return closest;
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function(){
+      scrollToCard(Math.max(0, currentIndex() - 1));
+    });
+    if (nextBtn) nextBtn.addEventListener('click', function(){
+      var cards = getCards();
+      scrollToCard(Math.min(cards.length - 1, currentIndex() + 1));
+    });
+
+    dots.forEach(function(dot){
+      dot.addEventListener('click', function(){
+        scrollToCard(parseInt(dot.getAttribute('data-ci'), 10));
+      });
+    });
+
+    var ticking2 = false;
+    carousel.addEventListener('scroll', function(){
+      if (ticking2) return;
+      ticking2 = true;
+      requestAnimationFrame(function(){
+        updateDots(currentIndex());
+        ticking2 = false;
+      });
+    });
+
+    updateDots(0);
+  })();
 
   /* ---- mobile carousel dots ---- */
   var grid = document.getElementById('examplesGrid');
